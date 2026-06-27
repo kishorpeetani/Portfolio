@@ -1,0 +1,27 @@
+[
+  {
+    "title": "FitJourney",
+    "subtitle": "Personalized Fitness & Nutrition Platform",
+    "description": "Responsive fitness platform that helps users achieve health goals through personalized workout plans and nutrition guidance.",
+    "stack": ["HTML5", "CSS3", "JavaScript"],
+    "repo": "#",
+    "live": "#",
+    "featured": true
+  },
+  {
+    "title": "To-Do List Web Application",
+    "subtitle": "Responsive task management application",
+    "description": "Enables users to create, update, and organize daily tasks with real-time updates.",
+    "stack": ["React", "JavaScript", "HTML", "CSS"],
+    "repo": "#",
+    "live": "todolist.kishorkumar.app"
+  },
+  {
+    "title": "Developer Portfolio",
+    "subtitle": "Personal brand website",
+    "description": "A polished portfolio experience focused on responsive layout, interaction detail, and maintainable React architecture.",
+    "stack": ["React", "Vite", "Tailwind CSS"],
+    "repo": "#",
+    "live": "#"
+  }
+]

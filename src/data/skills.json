@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Programming Languages",
+    "icon": "code",
+    "items": ["C", "Java", "JavaScript", "Python"],
+    "featured": true
+  },
+  {
+    "title": "Frontend Development",
+    "icon": "frontend",
+    "items": ["HTML", "CSS", "Tailwind CSS", "React", "Vite"]
+  },
+  {
+    "title": "Backend Development",
+    "icon": "backend",
+    "items": ["Node.js", "Express.js"]
+  },
+  {
+    "title": "Databases",
+    "icon": "database",
+    "items": ["MongoDB", "MySQL", "Redis"]
+  },
+  {
+    "title": "Tools & Core Concepts",
+    "icon": "tools",
+    "items": ["Git", "GitHub", "VS Code", "Data Structures & Algorithms", "REST APIs", "Problem Solving", "Team Collaboration"],
+    "wide": true
+  }
+]
