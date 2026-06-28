@@ -19,7 +19,7 @@ export default function Timeline({ items, type = "default" }) {
             >
               <span className="absolute left-[0.65rem] top-7 h-3 w-3 rounded-full bg-accent sm:left-1/2 sm:-translate-x-1/2" />
               <div className={alternate ? "sm:col-start-2" : "sm:col-start-1"}>
-                <div className="panel rounded-2xl p-6">
+                <div className="panel rounded-lg p-6">
                   <p className="eyebrow">{type === "education" ? item.period : item.issuer}</p>
                   <h3 className="mt-3 font-display text-2xl font-black uppercase leading-tight tracking-[0.04em]">
                     {type === "education" ? item.degree : item.title}

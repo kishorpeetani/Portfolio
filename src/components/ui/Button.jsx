@@ -3,6 +3,7 @@ import { icons } from "../../constants/icons";
 export default function Button({
   children,
   href,
+  icon = "external",
   variant = "primary",
   className = "",
 }) {
@@ -21,11 +22,12 @@ export default function Button({
     isExternal && !href.startsWith("http") ? `https://${href}` : href;
   const target = isExternal ? "_blank" : undefined;
   const rel = isExternal ? "noreferrer noopener" : undefined;
+  const Icon = icons[icon] || icons.external;
 
   const content = (
     <>
       <span>{children}</span>
-      <icons.external className="h-4 w-4" aria-hidden="true" />
+      <Icon className="h-4 w-4" aria-hidden="true" />
     </>
   );
 

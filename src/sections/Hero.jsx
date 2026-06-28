@@ -37,7 +37,7 @@ export default function Hero() {
           <div className="mt-6 flex flex-wrap gap-4">
             <Button href="#projects">View Projects</Button>
             <Button href={contact.resume} variant="secondary">
-              Download Resume
+              Resume
             </Button>
           </div>
 
@@ -62,8 +62,8 @@ export default function Hero() {
           transition={{ duration: 0.75, delay: 0.15 }}
           className="mx-auto w-full max-w-[460px]"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-surface shadow-orange">
-            <div className="absolute inset-5 rounded-[1.5rem] border border-line bg-gradient-to-b from-white/[0.06] to-transparent" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface shadow-orange">
+            <div className="absolute inset-5 rounded-lg border border-line bg-gradient-to-b from-white/[0.06] to-transparent" />
             <div className="absolute inset-x-10 bottom-0 h-[78%] rounded-t-[9rem] border border-line bg-[#111]" />
             <div className="absolute left-1/2 top-[22%] h-28 w-28 -translate-x-1/2 rounded-full border border-line bg-[#171717]" />
             <img

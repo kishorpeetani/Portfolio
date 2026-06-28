@@ -33,7 +33,7 @@ export default function Contact() {
               <a
                 key={label}
                 href={href}
-                className="panel group rounded-2xl p-5 transition hover:border-accent"
+                className="panel group rounded-lg p-5 transition hover:border-accent"
               >
                 <p className="text-xs font-black uppercase tracking-[0.16em] text-accent">
                   {label}
@@ -51,7 +51,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="panel rounded-[1.75rem] p-5 sm:p-8"
+          className="panel rounded-lg p-5 sm:p-8"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Name" placeholder="Your name" />
@@ -85,7 +85,7 @@ function Field({
   className = "",
 }) {
   const base =
-    "mt-3 w-full rounded-2xl border border-line bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-accent";
+    "mt-3 w-full rounded-lg border border-line bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-accent";
 
   return (
     <label className={`block ${className}`}>

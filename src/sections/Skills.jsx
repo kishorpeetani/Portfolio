@@ -29,7 +29,7 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.04 }}
-                className={`panel rounded-2xl p-6 ${span}`}
+                className={`panel rounded-lg p-6 ${span}`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[0.04em]">

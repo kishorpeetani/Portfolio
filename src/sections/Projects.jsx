@@ -6,17 +6,17 @@ import projects from "../data/projects.json";
 function ProjectVisual({ project, featured }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-line bg-black ${
+      className={`relative overflow-hidden rounded-lg border border-line bg-black ${
         featured ? "min-h-72" : "min-h-52"
       }`}
     >
-      <div className="absolute inset-4 sm:inset-5 rounded-xl border border-line bg-surface" />
+      <div className="absolute inset-4 rounded-md border border-line bg-surface sm:inset-5" />
       <div className="absolute left-4 right-4 sm:left-8 sm:right-8 top-8 sm:top-10 h-3 rounded-full bg-white/10" />
-      <div className="absolute left-4 sm:left-8 top-12 sm:top-16 h-16 sm:h-20 w-1/2 rounded-xl border border-line bg-white/[0.04]" />
+      <div className="absolute left-4 sm:left-8 top-12 sm:top-16 h-16 sm:h-20 w-1/2 rounded-md border border-line bg-white/[0.04]" />
       <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 grid grid-cols-3 gap-2 sm:gap-3">
-        <div className="h-12 sm:h-16 rounded-xl border border-line bg-white/[0.045]" />
-        <div className="h-12 sm:h-16 rounded-xl border border-line bg-white/[0.03]" />
-        <div className="h-12 sm:h-16 rounded-xl border border-line bg-accent/15" />
+        <div className="h-12 rounded-md border border-line bg-white/[0.045] sm:h-16" />
+        <div className="h-12 rounded-md border border-line bg-white/[0.03] sm:h-16" />
+        <div className="h-12 rounded-md border border-line bg-accent/15 sm:h-16" />
       </div>
       {project.image && (
         <img
@@ -40,7 +40,7 @@ function ProjectCard({ project, featured = false }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.55 }}
-      className={`panel rounded-[1.75rem] p-4 ${
+      className={`panel rounded-lg p-4 ${
         featured ? "lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-6" : ""
       }`}
     >
@@ -68,7 +68,7 @@ function ProjectCard({ project, featured = false }) {
           ))}
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button href={project.repo} variant="secondary">
+          <Button href={project.repo} icon="github" variant="secondary">
             View Repo
           </Button>
           <Button href={project.live}>Live Demo</Button>
