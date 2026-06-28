@@ -3,6 +3,8 @@ import Button from "../components/ui/Button";
 import contact from "../data/contact.json";
 import profiles from "../data/profiles.json";
 
+const profileImage = "/profile/kishor.png";
+
 export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen overflow-hidden pt-20">
@@ -64,7 +66,15 @@ export default function Hero() {
             <div className="absolute inset-5 rounded-[1.5rem] border border-line bg-gradient-to-b from-white/[0.06] to-transparent" />
             <div className="absolute inset-x-10 bottom-0 h-[78%] rounded-t-[9rem] border border-line bg-[#111]" />
             <div className="absolute left-1/2 top-[22%] h-28 w-28 -translate-x-1/2 rounded-full border border-line bg-[#171717]" />
-            <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-line bg-black/40 p-5 backdrop-blur">
+            <img
+              src={profileImage}
+              alt="Kishor Kumar"
+              className="absolute inset-0 h-full w-full object-cover"
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
+            />
+            {/* <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-line bg-black/40 p-5 backdrop-blur">
               <p className="eyebrow">Portfolio</p>
               <p className="mt-2 text-lg font-black uppercase tracking-[0.08em]">
                 Software Engineer
@@ -72,7 +82,7 @@ export default function Hero() {
               <p className="mt-2 text-sm leading-6 text-muted">
                 Drop a profile image here later without changing the layout.
               </p>
-            </div>
+            </div> */}
           </div>
         </motion.div>
       </div>

@@ -3,7 +3,7 @@ import Button from "../components/ui/Button";
 import SectionHeader from "../components/shared/SectionHeader";
 import projects from "../data/projects.json";
 
-function ProjectVisual({ featured }) {
+function ProjectVisual({ project, featured }) {
   return (
     <div
       className={`relative overflow-hidden rounded-2xl border border-line bg-black ${
@@ -18,6 +18,17 @@ function ProjectVisual({ featured }) {
         <div className="h-12 sm:h-16 rounded-xl border border-line bg-white/[0.03]" />
         <div className="h-12 sm:h-16 rounded-xl border border-line bg-accent/15" />
       </div>
+      {project.image && (
+        <img
+          src={project.image}
+          alt={`${project.title} project preview`}
+          className="absolute inset-0 h-full w-full bg-black object-contain p-2"
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -33,7 +44,7 @@ function ProjectCard({ project, featured = false }) {
         featured ? "lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-6" : ""
       }`}
     >
-      <ProjectVisual featured={featured} />
+      <ProjectVisual project={project} featured={featured} />
       <div
         className={
           featured ? "flex flex-col justify-center p-2 pt-7 lg:p-0" : "p-2 pt-6"

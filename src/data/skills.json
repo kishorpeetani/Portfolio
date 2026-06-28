@@ -2,28 +2,54 @@
   {
     "title": "Programming Languages",
     "icon": "code",
-    "items": ["C", "Java", "JavaScript", "Python"],
+    "items": [
+      { "label": "C", "icon": "c" },
+      { "label": "Java", "icon": "java" },
+      { "label": "JavaScript", "icon": "javascript" },
+      { "label": "Python", "icon": "python" }
+    ],
     "featured": true
   },
   {
     "title": "Frontend Development",
     "icon": "frontend",
-    "items": ["HTML", "CSS", "Tailwind CSS", "React", "Vite"]
+    "items": [
+      { "label": "HTML", "icon": "html" },
+      { "label": "CSS", "icon": "css" },
+      { "label": "Tailwind CSS", "icon": "tailwind" },
+      { "label": "React", "icon": "react" },
+      { "label": "Vite", "icon": "vite" }
+    ]
   },
   {
     "title": "Backend Development",
     "icon": "backend",
-    "items": ["Node.js", "Express.js"]
+    "items": [
+      { "label": "Node.js", "icon": "node" },
+      { "label": "Express.js", "icon": "express" }
+    ]
   },
   {
     "title": "Databases",
     "icon": "database",
-    "items": ["MongoDB", "MySQL", "Redis"]
+    "items": [
+      { "label": "MongoDB", "icon": "mongodb" },
+      { "label": "MySQL", "icon": "mysql" },
+      { "label": "Redis", "icon": "redis" }
+    ]
   },
   {
     "title": "Tools & Core Concepts",
     "icon": "tools",
-    "items": ["Git", "GitHub", "VS Code", "Data Structures & Algorithms", "REST APIs", "Problem Solving", "Team Collaboration"],
+    "items": [
+      { "label": "Git", "icon": "git" },
+      { "label": "GitHub", "icon": "github" },
+      { "label": "VS Code", "icon": "vscode" },
+      { "label": "Data Structures & Algorithms", "icon": "dsa" },
+      { "label": "REST APIs", "icon": "rest" },
+      { "label": "Problem Solving", "icon": "problemSolving" },
+      { "label": "Team Collaboration", "icon": "team" }
+    ],
     "wide": true
   }
 ]
