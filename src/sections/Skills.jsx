@@ -7,7 +7,11 @@ export default function Skills() {
   return (
     <section id="skills" className="section-pad border-t border-line">
       <div className="container">
-        <SectionHeader eyebrow="Skills" title="Technical Skills" align="center" />
+        <SectionHeader
+          eyebrow="Skills"
+          title="Technical Skills"
+          align="center"
+        />
 
         <div className="mt-16 grid gap-5 lg:grid-cols-6">
           {skills.map((group, index) => {
@@ -15,8 +19,8 @@ export default function Skills() {
             const span = group.featured
               ? "lg:col-span-3"
               : group.wide
-                ? "lg:col-span-4"
-                : "lg:col-span-3";
+              ? "lg:col-span-4"
+              : "lg:col-span-3";
 
             return (
               <motion.article
@@ -28,7 +32,7 @@ export default function Skills() {
                 className={`panel rounded-2xl p-6 ${span}`}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-2xl font-black uppercase leading-tight tracking-[0.04em]">
+                  <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[0.04em]">
                     {group.title}
                   </h3>
                   <Icon className="h-7 w-7 shrink-0 text-accent" />

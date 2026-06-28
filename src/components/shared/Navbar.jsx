@@ -30,7 +30,7 @@ export default function Navbar() {
     >
       <nav className="container flex min-h-20 items-center justify-between">
         <a href="#home" className="font-display text-xl font-black uppercase tracking-[0.08em]">
-          <span className="text-accent">K</span>ishor
+          <span className="text-accent">Kishor</span>
         </a>
 
         <div className="hidden items-center gap-7 lg:flex">

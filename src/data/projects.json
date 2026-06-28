@@ -4,7 +4,7 @@
     "subtitle": "Personalized Fitness & Nutrition Platform",
     "description": "Responsive fitness platform that helps users achieve health goals through personalized workout plans and nutrition guidance.",
     "stack": ["HTML5", "CSS3", "JavaScript"],
-    "repo": "#",
+    "repo": "https://github.com/kishorpeetani/FitJourney",
     "live": "#",
     "featured": true
   },
@@ -13,8 +13,8 @@
     "subtitle": "Responsive task management application",
     "description": "Enables users to create, update, and organize daily tasks with real-time updates.",
     "stack": ["React", "JavaScript", "HTML", "CSS"],
-    "repo": "#",
-    "live": "todolist.kishorkumar.app"
+    "repo": "https://github.com/kishorpeetani/ToDoList",
+    "live": "https://todolist.kishorkumar.app"
   },
   {
     "title": "Developer Portfolio",
