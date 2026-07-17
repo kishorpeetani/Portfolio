@@ -26,7 +26,8 @@
     "icon": "backend",
     "items": [
       { "label": "Node.js", "icon": "node" },
-      { "label": "Express.js", "icon": "express" }
+      { "label": "Express.js", "icon": "express" },
+      { "label": "REST APIs", "icon": "rest" }
     ]
   },
   {
@@ -46,7 +47,7 @@
       { "label": "GitHub", "icon": "github" },
       { "label": "VS Code", "icon": "vscode" },
       { "label": "Data Structures & Algorithms", "icon": "dsa" },
-      { "label": "REST APIs", "icon": "rest" },
+      { "label": "Object-Oriented Programming (OOP)", "icon": "oops" },
       { "label": "Problem Solving", "icon": "problemSolving" },
       { "label": "Team Collaboration", "icon": "team" }
     ],

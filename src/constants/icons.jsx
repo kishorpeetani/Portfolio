@@ -10,7 +10,7 @@ import {
   FiServer,
   FiTool,
   FiUsers,
-  FiX
+  FiX,
 } from "react-icons/fi";
 import { FaJava } from "react-icons/fa";
 import {
@@ -19,6 +19,7 @@ import {
   SiExpress,
   SiGit,
   SiGithub,
+  SiLinkedin,
   SiHtml5,
   SiJavascript,
   SiMongodb,
@@ -29,7 +30,7 @@ import {
   SiRedis,
   SiTailwindcss,
   SiVite,
-  SiVisualstudiocode
+  SiVisualstudiocode,
 } from "react-icons/si";
 
 export const icons = {
@@ -39,12 +40,13 @@ export const icons = {
   external: FiExternalLink,
   frontend: FiLayers,
   github: FiGithub,
+  linkedin: SiLinkedin,
   mail: FiMail,
   menu: FiMenu,
   tools: FiTool,
   close: FiX,
   cpu: FiCpu,
-  users: FiUsers
+  users: FiUsers,
 };
 
 export const skillIcons = {
@@ -68,7 +70,7 @@ export const skillIcons = {
   tailwind: SiTailwindcss,
   team: FiUsers,
   vite: SiVite,
-  vscode: SiVisualstudiocode
+  vscode: SiVisualstudiocode,
 };
 
 export const skillIconColors = {
@@ -92,5 +94,5 @@ export const skillIconColors = {
   tailwind: "text-cyan-400",
   team: "text-indigo-300",
   vite: "text-purple-400",
-  vscode: "text-sky-500"
+  vscode: "text-sky-500",
 };

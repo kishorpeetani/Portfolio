@@ -8,8 +8,8 @@ export default function SectionHeader({ eyebrow, title, align = "left" }) {
       }`}
     >
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="section-title mt-4 text-balance">{title}</h2>
-      <div className={`orange-rule mt-6 ${centered ? "mx-auto" : ""}`} />
+      <h5 className="section-title text-balance">{title}</h5>
+      {/* <div className={`orange-rule mt-2 ${centered ? "mx-auto" : ""}`} /> */}
     </div>
   );
 }

@@ -46,7 +46,7 @@ export default function About() {
                 transition={{ duration: 0.5, delay: index * 0.06 }}
                 className="panel rounded-2xl p-6"
               >
-                <p className="text-xs font-black uppercase tracking-[0.12em] text-accent">
+                <p className="text-md font-black uppercase tracking-[0.12em] text-accent">
                   {title}
                 </p>
                 <p className="mt-3 text-sm leading-6 text-muted">{text}</p>

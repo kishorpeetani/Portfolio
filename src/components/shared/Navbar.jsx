@@ -8,7 +8,7 @@ const navItems = [
   ["Projects", "#projects"],
   ["Certifications", "#certifications"],
   ["Education", "#education"],
-  ["Contact", "#contact"]
+  ["Contact", "#contact"],
 ];
 
 export default function Navbar() {
@@ -24,13 +24,18 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition duration-300 ${
-        scrolled ? "border-line bg-black" : "border-line bg-black"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#050505] border-b border-white/5 shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
+          : "bg-[#050505] border-b border-transparent shadow-none"
       }`}
     >
       <nav className="container flex min-h-20 items-center justify-between">
-        <a href="#home" className="font-display text-xl font-black uppercase tracking-[0.08em]">
-          <span className="text-accent">Kishor</span>
+        <a
+          href="#home"
+          className="font-display text-xl font-black uppercase tracking-[0.08em]"
+        >
+          <span className="text-white">Kishor</span>
         </a>
 
         <div className="hidden items-center gap-7 lg:flex">

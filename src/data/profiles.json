@@ -1,14 +1,17 @@
 [
   {
     "label": "GitHub",
-    "href": "https://github.com/kishorpeetani"
+    "href": "https://github.com/kishorpeetani",
+    "icon": "github"
   },
   {
     "label": "LinkedIn",
-    "href": "https://www.linkedin.com/in/kishorpeetani"
+    "href": "https://www.linkedin.com/in/kishorpeetani",
+    "icon": "linkedin"
   },
   {
     "label": "Email",
-    "href": "mailto:hello@kishorkumar.dev"
+    "href": "mailto:hello@kishorkumar.dev",
+    "icon": "mail"
   }
 ]

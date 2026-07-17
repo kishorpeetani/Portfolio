@@ -2,12 +2,13 @@ import { motion } from "framer-motion";
 import Button from "../components/ui/Button";
 import contact from "../data/contact.json";
 import profiles from "../data/profiles.json";
+import { icons } from "../constants/icons";
 
 const profileImage = "/profile/kishor.png";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden pt-20">
+    <section id="home" className="relative min-h-screen overflow-hidden pt-10">
       <div className="absolute inset-x-0 top-20 h-px bg-line" />
       <div className="container grid min-h-[calc(100vh-7rem)] items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div
@@ -16,20 +17,23 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="max-w-3xl"
         >
-          <p className="text-sm sm:text-base md:text-lg font-black uppercase tracking-[0.12em] text-accent">
-            Hi, I'm
+          <p className="text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-accent">
+            Hello, I'm
           </p>
           <h1 className="display-title mt-5 text-balance">
-            Kishor
+            PEETANI
             <br />
-            Kumar
+            <span className="text-accent">KISHOR</span> KUMAR
           </h1>
-          <div className="orange-rule mt-5" />
-          <p className="mt-6 max-w-2xl text-xs font-semibold leading-5 text-white sm:text-sm sm:leading-6">
+          {/* <div className="orange-rule mt-5" /> */}
+          <p className="mt-6 max-w-2xl text-lg font-bold leading-7 text-white sm:text-xl lg:text-2xl">
             Full Stack Developer
-            <span className="block text-muted">MERN Stack | Java | DSA</span>
+            <span className="mt-1 block text-base font-semibold sm:text-lg lg:text-xl">
+              MERN Stack | Java | DSA
+            </span>
           </p>
-          <p className="mt-4 max-w-xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
+
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg lg:text-xl">
             Building scalable web applications and solving real-world problems
             through code.
           </p>
@@ -41,18 +45,23 @@ export default function Hero() {
             </Button>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            {profiles.map((profile) => (
-              <a
-                key={profile.label}
-                href={profile.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-sm font-bold uppercase tracking-[0.12em] text-muted transition hover:text-accent"
-              >
-                {profile.label}
-              </a>
-            ))}
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            {profiles.map((profile) => {
+              const Icon = icons[profile.icon];
+
+              return (
+                <a
+                  key={profile.label}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 text-sm font-medium text-muted transition-all duration-300 hover:text-accent"
+                >
+                  <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                  <span>{profile.label}</span>
+                </a>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -74,15 +83,6 @@ export default function Hero() {
                 event.currentTarget.style.display = "none";
               }}
             />
-            {/* <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-line bg-black/40 p-5 backdrop-blur">
-              <p className="eyebrow">Portfolio</p>
-              <p className="mt-2 text-lg font-black uppercase tracking-[0.08em]">
-                Software Engineer
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                Drop a profile image here later without changing the layout.
-              </p>
-            </div> */}
           </div>
         </motion.div>
       </div>

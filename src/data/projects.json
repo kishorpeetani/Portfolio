@@ -1,10 +1,31 @@
 [
   {
+    "title": "CarePulse",
+    "subtitle": "Doctor Appointment Booking Platform",
+    "image": "/project/carepulse.png",
+    "description": "Developed a production-ready MERN healthcare platform for online appointment booking with JWT authentication, HTTP-only cookies, role-based access control, Redis caching for doctor availability, real-time slot locking to prevent double bookings, and timezone-aware scheduling. Optimized backend performance by reducing repeated database queries through intelligent caching while delivering a responsive user experience.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis"
+    ],
+    "repo": "https://github.com/kishorpeetani/doctor-booking-app",
+    "live": "https://carepulse.kishorkumar.app"
+  },
+  {
     "title": "To-Do List Web Application",
     "subtitle": "Responsive task management application",
     "image": "/project/todolist.png",
     "description": "Built a production-ready MERN task management platform featuring JWT authentication, HTTP-only cookies, OTP-based password reset via email, and complete CRUD task management. Implemented responsive UI patterns and secure backend architecture with MongoDB, Express, and Node.js.",
-    "stack": ["React", "Node.js", "Express", "MongoDB","Resend"],
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Resend"
+    ],
     "repo": "https://github.com/kishorpeetani/ToDoList",
     "live": "https://todolist.kishorkumar.app"
   },
@@ -13,18 +34,12 @@
     "subtitle": "Personalized Fitness & Nutrition Platform",
     "image": "/project/fit-Journey.png",
     "description": "Responsive fitness platform that helps users achieve health goals through personalized workout plans and nutrition guidance.",
-    "stack": ["HTML5", "CSS3", "JavaScript"],
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
     "repo": "https://github.com/kishorpeetani/FitJourney",
-    "live": "https://fitjourney.kishorkumar.app"
-    
-  },
-  
-  {
-    "title": "Developer Portfolio",
-    "subtitle": "Personal brand website",
-    "description": "A polished portfolio experience focused on responsive layout, interaction detail, and maintainable React architecture.",
-    "stack": ["React", "Vite", "Tailwind CSS"],
-    "repo": "#",
-    "live": "#"
+    "live": "https://fit-journey-eight-gamma.vercel.app/"
   }
 ]
