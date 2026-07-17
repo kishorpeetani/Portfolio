@@ -13,9 +13,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       toastOptions={{
         duration: 3500,
         style: {
-          background: "rgba(0, 0, 0)",
+          background: "rgb(54, 54, 54)",
           color: "#F9FAFB",
-          border: "1px solid rgba(255,255,255,0.08)",
           borderRadius: "14px",
           padding: "14px 18px",
           fontWeight: 500,
