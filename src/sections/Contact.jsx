@@ -3,12 +3,11 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import emailjs from "@emailjs/browser";
 import contact from "../data/contact.json";
-import SectionHeader from "../components/shared/SectionHeader";
 
 const contactLinks = [
   ["Email", contact.email, `mailto:${contact.email}`],
-  ["Phone", contact.phone],
-  ["LinkedIn", contact.linkedin],
+  ["Phone", contact.phone, `tel:${contact.phone}`],
+  ["LinkedIn", contact.linkedin, contact.linkedin],
 ];
 
 export default function Contact() {
@@ -21,16 +20,17 @@ export default function Contact() {
   });
 
   const [errors, setErrors] = useState({});
-
   const [loading, setLoading] = useState(false);
 
+  // Field Validation
   const validateField = (name, value) => {
     value = value.trim();
 
     switch (name) {
       case "name":
         if (!value) return "Please enter your name.";
-        if (value.length < 3) return "Name must be at least 3 characters.";
+        if (value.length < 3)
+          return "Name must be at least 3 characters.";
         return "";
 
       case "email":
@@ -52,6 +52,7 @@ export default function Contact() {
     }
   };
 
+  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -66,16 +67,16 @@ export default function Contact() {
     }));
   };
 
+  // Form Submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (loading) {
-      return;
-    }
+    if (loading) return;
 
+    // Honeypot Protection
     if (formData.website.trim()) {
-      toast.error("Something went wrong.",{
-        id:"some-error",
+      toast.error("Something went wrong.", {
+        id: "some-error",
       });
       return;
     }
@@ -112,16 +113,19 @@ export default function Contact() {
 
     if (Object.keys(newErrors).length > 0) return;
 
-    
-
-    const lastSent = Number(localStorage.getItem("lastContactTime")) || 0;
+    // Submission Cooldown
+    const lastSent =
+      Number(localStorage.getItem("lastContactTime")) || 0;
 
     if (Date.now() - lastSent < 60000) {
-      const remaining = Math.ceil((60000 - (Date.now() - lastSent)) / 1000);
+      const remaining = Math.ceil(
+        (60000 - (Date.now() - lastSent)) / 1000
+      );
 
       toast.error(
-        `Please wait ${remaining} seconds before sending another message.`,{
-          id:"wait-error",
+        `Please wait ${remaining} seconds before sending another message.`,
+        {
+          id: "wait-error",
         }
       );
 
@@ -129,7 +133,7 @@ export default function Contact() {
     }
 
     setLoading(true);
-    
+
     try {
       const receivedAt = new Intl.DateTimeFormat("en-IN", {
         timeZone: "Asia/Kolkata",
@@ -177,40 +181,73 @@ export default function Contact() {
       setLoading(false);
     }
   };
+
   return (
-    <section id="contact" className="section-pad border-t border-line">
-      <div className="container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 border-t border-line py-12 lg:py-[72px]"
+    >
+      <div
+        className="container grid gap-x-10 gap-y-8
+          lg:grid-cols-[0.85fr_1.15fr]
+          lg:items-start lg:gap-y-10"
+      >
+        {/* Centered Section Heading */}
+        <div className="section-header mx-auto w-full text-center lg:col-span-2">
+          <h2 id="contact-heading" className="eyebrow">
+            Contact
+          </h2>
+        </div>
+
+        {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
+          className="min-w-0"
         >
-          <SectionHeader
-            eyebrow="Contact"
-            title="Let's Build Something Meaningful Together"
-          />
-          {/* <p className="eyebrow">Contact</p>
-          <h2 className="section-title mt-4 text-balance">
+          {/* Title */}
+          <h3
+            className="max-w-xl text-balance font-display
+              text-2xl font-black uppercase leading-snug
+              text-white lg:text-[26px]"
+          >
             Let's Build Something Meaningful Together
-          </h2> */}
-          {/* <div className="orange-rule mt-4" /> */}
-          <p className="mt-6 max-w-xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
+          </h3>
+
+          {/* Description */}
+          <p
+            className="mt-4 max-w-xl text-[15px]
+              leading-6 text-muted sm:text-base sm:leading-7"
+          >
             I'm always interested in discussing technology, projects,
             collaborations, and opportunities.
           </p>
 
-          <div className="mt-6 grid gap-4">
+          {/* Contact Cards */}
+          <div className="mt-6 grid gap-3">
             {contactLinks.map(([label, value, href]) => (
               <a
                 key={label}
                 href={href}
-                className="panel group rounded-lg p-5 transition hover:border-accent"
+                className="panel group min-w-0 rounded-lg p-4
+                  transition hover:border-accent
+                  focus-visible:outline-accent sm:px-5"
               >
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-accent">
+                <p
+                  className="text-xs font-black uppercase
+                    tracking-[0.16em] text-accent"
+                >
                   {label}
                 </p>
-                <p className="mt-2 break-words font-semibold text-white transition group-hover:text-accent">
+
+                <p
+                  className="mt-1.5 text-[15px] font-semibold
+                    leading-6 text-white [overflow-wrap:anywhere]
+                    transition group-hover:text-accent"
+                >
                   {value}
                 </p>
               </a>
@@ -218,16 +255,20 @@ export default function Contact() {
           </div>
         </motion.div>
 
+        {/* Right Contact Form */}
         <motion.form
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="panel rounded-lg p-5 sm:p-8"
+          className="panel min-w-0 rounded-lg p-5 sm:p-6"
           noValidate
           onSubmit={handleSubmit}
         >
+          {/* Name and Email */}
           <div className="grid gap-4 sm:grid-cols-2">
+
+            {/* Hidden Honeypot */}
             <input
               type="text"
               name="website"
@@ -237,6 +278,7 @@ export default function Contact() {
               tabIndex={-1}
               className="hidden"
             />
+
             <Field
               label="Name"
               name="name"
@@ -246,6 +288,7 @@ export default function Contact() {
               error={errors.name}
               maxLength={50}
             />
+
             <Field
               label="Email"
               type="email"
@@ -254,8 +297,10 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="you@example.com"
               error={errors.email}
-            />{" "}
+            />
           </div>
+
+          {/* Subject */}
           <Field
             label="Subject"
             name="subject"
@@ -266,6 +311,8 @@ export default function Contact() {
             error={errors.subject}
             maxLength={100}
           />
+
+          {/* Message */}
           <Field
             label="Message"
             name="message"
@@ -277,10 +324,18 @@ export default function Contact() {
             error={errors.message}
             maxLength={1000}
           />
+
+          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
-            className="mt-5 w-full inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-black transition duration-300 hover:-translate-y-0.5 hover:bg-white disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-4 inline-flex min-h-12 w-full
+              items-center justify-center rounded-full
+              bg-accent px-6 py-3 text-sm font-extrabold
+              uppercase tracking-[0.08em] text-black
+              transition duration-300
+              hover:-translate-y-0.5 hover:bg-white
+              disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
@@ -290,6 +345,7 @@ export default function Contact() {
   );
 }
 
+// Reusable Input Field Component
 function Field({
   label,
   type = "text",
@@ -302,50 +358,72 @@ function Field({
   error,
   maxLength,
 }) {
-  const base = `mt-3 w-full rounded-lg border ${
-    error ? "border-red-500" : "border-line"
-  } bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-accent`;
+  const inputId = `contact-${name}`;
+  const Control = textarea ? "textarea" : "input";
 
   return (
-    <label className={`block ${className}`}>
-      <span className="text-xs font-black uppercase tracking-[0.16em] text-muted">
+    <div className={`min-w-0 ${className}`}>
+
+      {/* Field Label */}
+      <label
+        htmlFor={inputId}
+        className="block text-xs font-bold uppercase
+          tracking-[0.12em] text-muted"
+      >
         {label}
-      </span>
+      </label>
 
-      {textarea ? (
-        <textarea
-          className={`${base} min-h-28 resize-none`}
-          name={name}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          maxLength={maxLength}
-        />
-      ) : (
-        <input
-          className={base}
-          type={type}
-          name={name}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          maxLength={maxLength}
-        />
+      {/* Input or Textarea */}
+      <Control
+        id={inputId}
+        type={textarea ? undefined : type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${inputId}-error` : undefined}
+        className={`mt-2 block w-full rounded-lg border
+          bg-black/30 px-4 text-base text-white
+          outline-none transition placeholder:text-white/50
+          focus:border-accent ${
+            error ? "border-red-500" : "border-line"
+          } ${
+            textarea
+              ? "min-h-[120px] resize-none py-3"
+              : "h-[46px]"
+          }`}
+        rows={textarea ? 3 : undefined}
+      />
+
+      {/* Validation Errors and Character Counter */}
+      {(error || maxLength) && (
+        <div className="mt-1.5 flex items-start gap-2 text-xs">
+
+          {error && (
+            <p
+              id={`${inputId}-error`}
+              role="alert"
+              className="text-red-400"
+            >
+              {error}
+            </p>
+          )}
+
+          {maxLength && (
+            <span
+              className={`ml-auto shrink-0 ${
+                value.length > maxLength * 0.9
+                  ? "text-yellow-400"
+                  : "text-muted"
+              }`}
+            >
+              {value.length}/{maxLength}
+            </span>
+          )}
+        </div>
       )}
-
-      <div className="mt-2 flex items-center justify-between min-h-5">
-        <p className="text-xs text-red-400">{error}</p>
-
-        {maxLength && (
-          <span
-            className={`text-xs ${
-              value.length > maxLength * 0.9 ? "text-yellow-400" : "text-muted"
-            }`}
-          >
-            {value.length}/{maxLength}
-          </span>
-        )}
-      </div>
-    </label>
+    </div>
   );
 }

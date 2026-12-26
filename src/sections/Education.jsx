@@ -4,9 +4,17 @@ import education from "../data/education.json";
 
 export default function Education() {
   return (
-    <section id="education" className="section-pad border-t border-line">
+    <section
+      id="education"
+      className="scroll-mt-20 border-t border-line py-12 lg:py-[72px]"
+    >
       <div className="container">
-        <SectionHeader eyebrow="Education" title="Academic Path" />
+        <SectionHeader
+          eyebrow="Education"
+          title="Academic Journey"
+          align="center"
+        />
+
         <Timeline items={education} type="education" />
       </div>
     </section>

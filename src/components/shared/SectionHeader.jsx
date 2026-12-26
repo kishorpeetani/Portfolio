@@ -1,15 +1,24 @@
-export default function SectionHeader({ eyebrow, title, align = "left" }) {
-  const centered = align === "center";
-
+export default function SectionHeader({
+  eyebrow,
+  title,
+  align = "left",
+}) {
   return (
     <div
-      className={`section-header ${
-        centered ? "mx-auto max-w-4xl text-center" : "max-w-4xl"
+      className={`section-header max-w-4xl ${
+        align === "center" ? "mx-auto text-center" : ""
       }`}
     >
       <p className="eyebrow">{eyebrow}</p>
-      <h5 className="section-title text-balance">{title}</h5>
-      {/* <div className={`orange-rule mt-2 ${centered ? "mx-auto" : ""}`} /> */}
+
+      <h2
+        className="mt-2 text-balance font-display
+          text-lg font-bold uppercase leading-snug
+          tracking-[0.02em] text-white
+          sm:text-xl lg:text-[22px]"
+      >
+        {title}
+      </h2>
     </div>
   );
 }
